@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RiverMind AI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">中文德州扑克训练台</p>
+          <h1>RiverMind AI</h1>
+        </div>
+        <div class="profile-strip">
+          <label for="playerName">训练者</label>
+          <input id="playerName" type="text" maxlength="16" autocomplete="off" />
+          <button id="savePlayer" type="button">保存</button>
+        </div>
+      </header>
+
+      <section class="share-bar">
+        <div>
+          <p class="eyebrow">训练房间</p>
+          <strong id="sharedStatus">本地模式</strong>
+        </div>
+        <div class="share-control">
+          <input id="shareLink" type="text" readonly />
+          <button id="copyShare" type="button">复制链接</button>
+        </div>
+        <span id="shareStatus" class="share-status"></span>
+      </section>
+
+      <section class="dashboard" aria-live="polite">
+        <aside class="panel scenario-panel">
+          <div class="panel-heading">
+            <p class="eyebrow" id="scenarioStreet">翻后</p>
+            <h2 id="scenarioTitle">加载中</h2>
+          </div>
+
+          <dl class="meta-grid">
+            <div>
+              <dt>盲注</dt>
+              <dd id="stakes">-</dd>
+            </div>
+            <div>
+              <dt>有效筹码</dt>
+              <dd id="stackDepth">-</dd>
+            </div>
+            <div>
+              <dt>底池</dt>
+              <dd id="potSize">-</dd>
+            </div>
+            <div>
+              <dt>SPR</dt>
+              <dd id="spr">-</dd>
+            </div>
+          </dl>
+
+          <div class="section-line">
+            <h3>行动线</h3>
+            <p id="actionLine">-</p>
+          </div>
+
+          <div class="section-line">
+            <h3>对手信息</h3>
+            <div class="villain-grid" id="villainGrid"></div>
+          </div>
+        </aside>
+
+        <section class="table-panel">
+          <div class="table-felt" aria-label="牌桌场景">
+            <div class="seat seat-utg" id="seat-utg"></div>
+            <div class="seat seat-hj" id="seat-hj"></div>
+            <div class="seat seat-co" id="seat-co"></div>
+            <div class="seat seat-btn" id="seat-btn"></div>
+            <div class="seat seat-sb" id="seat-sb"></div>
+            <div class="seat seat-bb" id="seat-bb"></div>
+
+            <div class="table-center">
+              <div class="pot-chip">
+                <span>底池</span>
+                <strong id="centerPot">-</strong>
+              </div>
+              <div class="board" id="boardCards"></div>
+            </div>
+
+            <div class="hero-hand">
+              <span>你的手牌</span>
+              <div class="hand-cards" id="heroCards"></div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel trainer-panel">
+          <div class="stats-row">
+            <div>
+              <span>正确率</span>
+              <strong id="accuracy">0%</strong>
+            </div>
+            <div>
+              <span>连对</span>
+              <strong id="streak">0</strong>
+            </div>
+            <div>
+              <span>已练</span>
+              <strong id="attempts">0</strong>
+            </div>
+          </div>
+
+          <div class="filters">
+            <button class="filter-button active" data-filter="all" type="button">全部</button>
+            <button class="filter-button" data-filter="preflop" type="button">翻前</button>
+            <button class="filter-button" data-filter="flop" type="button">翻牌</button>
+            <button class="filter-button" data-filter="turn" type="button">转牌</button>
+            <button class="filter-button" data-filter="river" type="button">河牌</button>
+          </div>
+
+          <div class="question-block">
+            <p class="eyebrow">轮到你行动</p>
+            <h2 id="decisionPrompt">请选择最佳行动</h2>
+          </div>
+
+          <div class="options" id="options"></div>
+
+          <div class="answer-panel hidden" id="answerPanel">
+            <div class="answer-status" id="answerStatus"></div>
+            <h3 id="answerTitle">推荐线</h3>
+            <p id="answerLogic"></p>
+            <div class="logic-tags" id="logicTags"></div>
+          </div>
+
+          <div class="action-buttons">
+            <button id="nextHand" type="button">下一题</button>
+            <button id="repeatMisses" type="button">错题重练</button>
+            <button id="resetStats" type="button">重置本地</button>
+          </div>
+        </aside>
+      </section>
+
+      <section class="bottom-panel">
+        <div>
+          <p class="eyebrow">排行榜</p>
+          <ol id="leaderboard"></ol>
+        </div>
+        <div>
+          <p class="eyebrow">当前薄弱点</p>
+          <div class="leak-list" id="leakList"></div>
+        </div>
+        <p class="mode-note">离线训练与复盘用途，不用于实时牌桌辅助。</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

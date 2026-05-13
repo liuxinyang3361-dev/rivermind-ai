@@ -1,0 +1,14 @@
+{
+  "name": "rivermind-ai",
+  "version": "1.0.0",
+  "description": "Chinese Texas Hold'em training web app with shared leaderboard.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check app.js && node --check server.js && node smoke-test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}
